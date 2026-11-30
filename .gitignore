@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local configuration
+.dev.vars
+.env
+
+# OS
+.DS_Store

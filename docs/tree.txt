@@ -1,0 +1,29 @@
+familychat-multispace-scaffold/
+├── AGENTS.md
+├── README.md
+├── docs/
+│   ├── architecture.md
+│   ├── adding-a-space.md
+│   └── pr-plan.md
+├── src/
+│   ├── protocol/spaces.ts
+│   ├── catalog/workspace-catalog.ts
+│   ├── spaces/session-identity.ts
+│   ├── worker/index.ts
+│   ├── worker/session.ts
+│   ├── runtime/contracts.ts
+│   ├── runtime/create-space-runtime.ts
+│   ├── runtime/family-runtime.ts
+│   ├── runtime/learning-runtime.ts
+│   ├── runtime/personal-runtime.ts
+│   ├── runtime/work-runtime.ts
+│   ├── skills/scopes.ts
+│   ├── integrations/grants.ts
+│   └── search/policy.ts
+├── test/
+│   ├── runtime.test.ts
+│   ├── session-identity.test.ts
+│   └── policies.test.ts
+├── scripts/check-architecture.mjs
+├── package.json
+└── tsconfig.json
