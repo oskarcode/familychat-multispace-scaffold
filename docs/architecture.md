@@ -63,9 +63,9 @@ Changing the catalog must never silently reinterpret an established Session. Cre
 
 ## Runtime rule
 
-`createSpaceRuntime()` is an exhaustive switch. Each runtime lists only its relevant capabilities and imports tools from the fixed runtime-scoped tool catalog. This keeps prompt and tool schemas small and makes security review direct.
+`createSpaceRuntime()` is the only kind dispatcher. Each runtime imports feature-owned tool definitions and lists its capabilities directly. Shared definitions such as web search exist once, but no second kind switch or global tool filter decides where they appear. This keeps prompt and tool schemas small and makes security review direct.
 
-The runtime object is not a plugin container or security sandbox. Actual authorization remains in trusted Worker/DO code and tool executors.
+`IntegrationPolicy.allowed` is the maximum capability a kind may receive. A workspace grant decides whether an optional integration tool is installed, and the executor rechecks requester authorization. The runtime object is not a plugin container or security sandbox.
 
 ## State ownership
 

@@ -22,7 +22,7 @@ Use it as a map while extending the real FamilyChat repository. It demonstrates:
 - a separate Session Durable Object **instance** per space
 - durable, server-authoritative `SpaceKind`
 - an explicit runtime switch rather than model classification
-- scoped tools extracted by runtime kind
+- feature-owned tool definitions explicitly composed by each runtime
 - space-local → kind-local → shared skill lookup
 - explicit integration grants and kind allowlists
 - local search by default and explicit cross-space bridges
@@ -40,7 +40,7 @@ It does **not** create another agent framework. `SpaceRuntime` is only a readabl
 6. [`src/spaces/session-identity.ts`](src/spaces/session-identity.ts)
 7. [`src/worker/session.ts`](src/worker/session.ts)
 8. [`src/runtime/create-space-runtime.ts`](src/runtime/create-space-runtime.ts)
-9. [`src/tools/runtime-tools.ts`](src/tools/runtime-tools.ts)
+9. Tool definitions under `src/tools/`
 10. Individual runtime files under `src/runtime/`
 11. [`docs/adding-a-space.md`](docs/adding-a-space.md)
 12. [`docs/pr-plan.md`](docs/pr-plan.md)
@@ -54,7 +54,7 @@ src/
 ├── spaces/         durable space identity rules
 ├── worker/         edge and Session composition roots
 ├── runtime/        explicit per-kind composition
-├── tools/          fixed runtime-scoped tool lists
+├── tools/          feature-owned definitions selected explicitly by runtimes
 ├── skills/         fixed skill scope ordering
 ├── integrations/   credential grant policy
 └── search/         local and cross-space read policy

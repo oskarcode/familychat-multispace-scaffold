@@ -50,7 +50,7 @@ Tool executors and integration services
 | Workspace catalog | Durable Object or database-backed service | Workspace lookup, creation policy, kind decoding, lifecycle | Workspace records, members, lifecycle metadata | `src/catalog/workspace-catalog.ts`, `src/protocol/spaces.ts` |
 | Session runtime | Session Durable Object | Durable kind check, runtime selection, Pi Durable bootstrapping | Session kind, conversations, tasks, schedules, gadgets, attachments, Pi state | `src/worker/session.ts`, `src/spaces/session-identity.ts` |
 | Runtime composition | Plain TypeScript on the server | Prompt/skill/integration/search selection from trusted kind | No durable state; derived each initialization | `src/runtime/*` |
-| Tool catalog | Plain TypeScript on the server | Fixed runtime-scoped tool list selection | No durable state; executors remain ordinary code | `src/tools/runtime-tools.ts` |
+| Tool definitions | Plain TypeScript on the server | Feature-owned definitions explicitly selected by each runtime | No durable state; executors remain ordinary code | `src/tools/*-tools.ts`, `src/runtime/*-runtime.ts` |
 | Skills | Fixed Skill Hub storage or file-backed service | Skill resolution by scope order | Space, kind, and shared skill documents | `src/skills/scopes.ts` |
 | Integrations | Integrations Durable Object/service + external APIs | Credential lookup, grant checks, API calls | OAuth tokens/secrets in integration owner; grants in chosen workspace owner | `src/integrations/grants.ts` |
 | Search | Session-local indexes plus explicit bridge | Local retrieval and bounded cross-space reads | Workspace-local indexes/documents; maybe vector/text indexes | `src/search/policy.ts` |
@@ -295,11 +295,11 @@ Pi Durable is the agent kernel. It should run inside or alongside the Session Du
 
 The scaffold does not import Pi Durable. `src/runtime/contracts.ts` explains that `SpaceRuntime` is a description that production code should translate into Pi Durable tools, prompt sections, extensions, settings, and `HarnessOptions`.
 
-### 8. Tool catalog and executor compute
+### 8. Tool definition and executor compute
 
 **Production role:**
 
-The tool catalog keeps the fixed model-facing tool lists scoped by runtime kind. Tool executors remain ordinary typed executors. Each executor must re-check authorization before reading or mutating data.
+Feature modules define ordinary model-facing tools once. Each runtime explicitly imports and lists the tools it installs; there is no second kind dispatcher or global filtering catalog. Every executor must re-check authorization before reading or mutating data.
 
 **What it computes:**
 
@@ -317,7 +317,7 @@ The tool catalog keeps the fixed model-facing tool lists scoped by runtime kind.
 
 **Scaffold representation:**
 
-`src/tools/runtime-tools.ts` defines scoped tool lists such as `runtime:family` and `runtime:learning`.
+`src/tools/family-tools.ts` defines Family-only capabilities. `src/tools/shared-tools.ts` and `src/tools/github-tools.ts` define reusable capabilities once. Runtime files visibly compose those definitions.
 
 `src/runtime/contracts.ts` defines the model-facing `ToolSpec`:
 
@@ -328,7 +328,7 @@ export interface ToolSpec {
 }
 ```
 
-Real typed executors are deliberately omitted. `toolsForRuntime()` strips internal scope metadata before exposing tool name/purpose to runtime composition.
+Real typed executors are deliberately omitted. In production these modules become narrow factories returning Pi `ToolRegistration` objects from only the dependencies they use. Runtime omission reduces exposure but does not replace workspace grants or requester authorization.
 
 ## Storage mapping
 
@@ -571,15 +571,15 @@ Browser UI
 
 **Production consumers:** Session DO/Pi Durable setup.
 
-### `src/tools/runtime-tools.ts`
+### `src/tools/*-tools.ts`
 
-**Infra role:** Fixed tool catalog by runtime scope.
+**Infra role:** Feature-owned model-facing tool definitions.
 
-**Compute:** Returns tool definitions for a trusted `SpaceKind` and strips internal scope metadata for runtime use.
+**Compute:** Defines each capability once; runtime files explicitly choose which definitions to install.
 
 **Storage:** None directly.
 
-**Production consumers:** Runtime composition and future typed tool executor registration.
+**Production consumers:** Runtime composition and future typed Pi tool factories.
 
 ### `src/skills/scopes.ts`
 

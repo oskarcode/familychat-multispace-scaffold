@@ -7,6 +7,7 @@ export interface ToolSpec {
 }
 
 export interface IntegrationPolicy {
+  /** Maximum integrations this kind may use; a workspace grant still controls tool installation. */
   readonly allowed: readonly IntegrationId[];
 }
 
