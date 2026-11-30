@@ -1,4 +1,5 @@
 import { skillScopes } from "../skills/scopes.js";
+import { toolsForRuntime } from "../tools/runtime-tools.js";
 import type { SpaceRuntime, SpaceRuntimeContext } from "./contracts.js";
 
 /** Learning policy reuses shared infrastructure without importing the old app runtime. */
@@ -6,12 +7,7 @@ export function createLearningRuntime(context: SpaceRuntimeContext): SpaceRuntim
   return {
     kind: "learning",
     systemPrompt: "Teach interactively: assess understanding, use evidence, and advance one clear step at a time.",
-    tools: [
-      { name: "github_read", purpose: "Study source code and project history" },
-      { name: "web_search", purpose: "Research technical sources" },
-      { name: "schedule", purpose: "Schedule reviews and practice" },
-      { name: "gadget", purpose: "Build interactive learning aids" },
-    ],
+    tools: toolsForRuntime("learning"),
     skillScopes: skillScopes(context.workspaceId, "learning"),
     integrationPolicy: { allowed: ["github"] },
     searchPolicy: {

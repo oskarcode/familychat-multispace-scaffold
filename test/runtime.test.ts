@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSpaceRuntime } from "../src/runtime/create-space-runtime.js";
+import { scopedToolsForRuntime } from "../src/tools/runtime-tools.js";
 
 const context = { workspaceId: "space-1", ownerId: "owner-1" } as const;
 
@@ -19,5 +20,11 @@ describe("space runtime composition", () => {
       "kind:learning",
       "shared",
     ]);
+  });
+
+  it("keeps tool definitions scoped to their runtime", () => {
+    expect(scopedToolsForRuntime("family").every((tool) => tool.scope === "runtime:family")).toBe(true);
+    expect(scopedToolsForRuntime("learning").every((tool) => tool.scope === "runtime:learning")).toBe(true);
+    expect(scopedToolsForRuntime("work").map(({ name }) => name)).toEqual(["github_read"]);
   });
 });

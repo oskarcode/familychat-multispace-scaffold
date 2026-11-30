@@ -465,7 +465,7 @@ A workspace with `kind: "learning"` gets `createLearningRuntime()`, not the Fami
 
 **What it means here:**
 
-A model-facing capability made available to a runtime. In this scaffold `ToolSpec` only has a `name` and `purpose`; real production tools would have typed executors and authorization checks.
+A model-facing capability made available to a runtime. In this scaffold `ToolSpec` only has a `name` and `purpose`; real production tools would have typed executors and authorization checks. Tool definitions live in `src/tools/runtime-tools.ts` and are scoped by runtime kind before runtime composition consumes them.
 
 **Example:**
 
@@ -474,9 +474,31 @@ A model-facing capability made available to a runtime. In this scaffold `ToolSpe
 **Defined in:**
 
 - `src/runtime/contracts.ts` as `ToolSpec`
+- `src/tools/runtime-tools.ts` as runtime-scoped tool lists
 
 **Consumed by:**
 
+- Runtime files under `src/runtime/`
+- `test/runtime.test.ts`
+
+## Tool runtime scope
+
+**What it means here:**
+
+An internal label showing which runtime owns a tool definition. It makes the tool catalog reviewable without creating a plugin framework or letting users dynamically register runtime tools.
+
+**Example:**
+
+`home_internet` has `scope: "runtime:family"`, so it belongs to the Family runtime tool list. `github_read` appears under Learning and Work because both runtimes intentionally declare their own scoped use of that tool name.
+
+**Defined in:**
+
+- `src/tools/runtime-tools.ts` as `ToolRuntimeScope` and `ScopedToolSpec`
+
+**Consumed by:**
+
+- `scopedToolsForRuntime()`
+- `toolsForRuntime()`
 - Runtime files under `src/runtime/`
 - `test/runtime.test.ts`
 

@@ -42,7 +42,7 @@ Pi Durable answers **how do conversations, tools, tasks, recovery, compaction, a
 
 ```text
 worker → catalog + runtime + protocol
-runtime → protocol + skills
+runtime → protocol + tools + skills
 integration/search policies → protocol + runtime contracts
 protocol → nothing platform-specific
 ```
@@ -63,7 +63,7 @@ Changing the catalog must never silently reinterpret an established Session. Cre
 
 ## Runtime rule
 
-`createSpaceRuntime()` is an exhaustive switch. Each runtime lists only its relevant capabilities. This keeps prompt and tool schemas small and makes security review direct.
+`createSpaceRuntime()` is an exhaustive switch. Each runtime lists only its relevant capabilities and imports tools from the fixed runtime-scoped tool catalog. This keeps prompt and tool schemas small and makes security review direct.
 
 The runtime object is not a plugin container or security sandbox. Actual authorization remains in trusted Worker/DO code and tool executors.
 

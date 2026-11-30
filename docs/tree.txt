@@ -19,6 +19,7 @@ familychat-multispace-scaffold/
 │   ├── runtime/learning-runtime.ts
 │   ├── runtime/personal-runtime.ts
 │   ├── runtime/work-runtime.ts
+│   ├── tools/runtime-tools.ts
 │   ├── skills/scopes.ts
 │   ├── integrations/grants.ts
 │   └── search/policy.ts
