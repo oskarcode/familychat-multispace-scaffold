@@ -30,7 +30,14 @@ createSpaceRuntime(kind, context)
         │
         ▼
 Pi Durable Harness
+
+Global product services
+  - NotificationHub: one user inbox across all spaces
+  - AdminControlPlane: admin-only bounded config/analytics
+  - Integrations: credentials and provider clients
 ```
+
+The authenticated UI projects these owners through one responsive application shell: Spaces, Notifications, and Gadgets in primary navigation; Connections, Profile, and admin-only Admin in the pinned utility/user area.
 
 `WorkspaceCatalog` answers **which space is this and who may enter?**
 
@@ -43,6 +50,7 @@ Pi Durable answers **how do conversations, tools, tasks, recovery, compaction, a
 ```text
 worker → catalog + runtime + protocol
 runtime → protocol + tools + skills
+notifications/admin/UI policies → protocol and explicit owner APIs
 integration/search policies → protocol + runtime contracts
 protocol → nothing platform-specific
 ```
@@ -78,6 +86,9 @@ Changing the catalog must never silently reinterpret an established Session. Cre
 | OAuth credentials | Integrations DO |
 | Space integration grants | Session or catalog, chosen once in production |
 | Shared and scoped skill files | Fixed Skill Hub instances |
+| Cross-space notification inbox/read state | NotificationHub |
+| Deployment model/tool/skill overrides | Admin configuration owner |
+| Analytics views | Bounded projections from platform telemetry and state owners |
 
 ## Security boundaries
 
@@ -88,3 +99,6 @@ Changing the catalog must never silently reinterpret an established Session. Cre
 - Tool availability requires both kind policy and a space grant.
 - Cross-space search requires explicit intent and target authorization.
 - Work data is isolated by default.
+- Notification rows contain bounded previews and source IDs, not copied transcripts.
+- Admin is authorized server-side; hiding its navigation is only a UI convenience.
+- Admin configuration can narrow declared capabilities but cannot install arbitrary executable code.

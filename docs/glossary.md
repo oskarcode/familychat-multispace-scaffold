@@ -579,3 +579,47 @@ The serialized catalog record for a workspace.
 - `WorkspaceCatalog`
 - `routeWorkspaceRequest()`
 - `Session.initialize()`
+
+## Notification center
+
+**What it means here:**
+
+One user-scoped inbox across every authorized workspace. It stores bounded projections of committed messages classified as `followup`, `agent`, or `person`, with an exact link back to the authoritative Session entry.
+
+**Defined in:**
+
+- `src/notifications/notification-center.ts`
+- `docs/notification-center.md`
+
+## Platform role
+
+**What it means here:**
+
+A server-derived deployment role, either `user` or `admin`. It is separate from workspace roles such as owner/member. The browser may use it to hide navigation, but server checks authorize admin data and mutations.
+
+**Defined in:**
+
+- `src/protocol/access.ts`
+
+## Admin control plane
+
+**What it means here:**
+
+The admin-only projection and management surface for deployment models, declared tools, scoped skills, and bounded analytics. It never returns provider secrets or private workspace transcripts.
+
+**Defined in:**
+
+- `src/admin/admin-control-plane.ts`
+- `docs/admin-control-plane.md`
+
+## Product shell
+
+**What it means here:**
+
+The role-aware responsive application chrome: Spaces, Notifications, and Gadgets in primary navigation; Favorites/Recent spaces in the scrolling rail; Connections, Profile, and admin-only Admin in the pinned utility/user area.
+
+**Defined in:**
+
+- `src/ui/navigation.ts`
+- `src/ui/shell-layout.ts`
+- `docs/product-ui.md`

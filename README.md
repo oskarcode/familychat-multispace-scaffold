@@ -23,6 +23,9 @@ Use it as a map while extending the real FamilyChat repository. It demonstrates:
 - durable, server-authoritative `SpaceKind`
 - an explicit runtime switch rather than model classification
 - feature-owned tool definitions explicitly composed by each runtime
+- one centralized notification center with exact message deep links
+- a Cloudflare OS-inspired multi-space shell customized for mobile chat
+- role-aware normal-user and admin surfaces
 - space-local → kind-local → shared skill lookup
 - explicit integration grants and kind allowlists
 - local search by default and explicit cross-space bridges
@@ -33,17 +36,21 @@ It does **not** create another agent framework. `SpaceRuntime` is only a readabl
 ## Read in this order
 
 1. [`docs/architecture.md`](docs/architecture.md)
-2. [`docs/glossary.md`](docs/glossary.md)
-3. [`docs/backend-infra-mapping.md`](docs/backend-infra-mapping.md)
-4. [`src/protocol/spaces.ts`](src/protocol/spaces.ts)
-5. [`src/catalog/workspace-catalog.ts`](src/catalog/workspace-catalog.ts)
-6. [`src/spaces/session-identity.ts`](src/spaces/session-identity.ts)
-7. [`src/worker/session.ts`](src/worker/session.ts)
-8. [`src/runtime/create-space-runtime.ts`](src/runtime/create-space-runtime.ts)
-9. Tool definitions under `src/tools/`
-10. Individual runtime files under `src/runtime/`
-11. [`docs/adding-a-space.md`](docs/adding-a-space.md)
-12. [`docs/pr-plan.md`](docs/pr-plan.md)
+2. [`docs/product-ui.md`](docs/product-ui.md)
+3. [`docs/notification-center.md`](docs/notification-center.md)
+4. [`docs/admin-control-plane.md`](docs/admin-control-plane.md)
+5. [`docs/modular-features.md`](docs/modular-features.md)
+6. [`docs/glossary.md`](docs/glossary.md)
+7. [`docs/backend-infra-mapping.md`](docs/backend-infra-mapping.md)
+8. [`src/protocol/spaces.ts`](src/protocol/spaces.ts)
+9. [`src/catalog/workspace-catalog.ts`](src/catalog/workspace-catalog.ts)
+10. [`src/spaces/session-identity.ts`](src/spaces/session-identity.ts)
+11. [`src/worker/session.ts`](src/worker/session.ts)
+12. [`src/runtime/create-space-runtime.ts`](src/runtime/create-space-runtime.ts)
+13. Tool definitions under `src/tools/`
+14. Individual runtime files under `src/runtime/`
+15. [`docs/adding-a-space.md`](docs/adding-a-space.md)
+16. [`docs/pr-plan.md`](docs/pr-plan.md)
 
 ## Source map
 
@@ -55,6 +62,9 @@ src/
 ├── worker/         edge and Session composition roots
 ├── runtime/        explicit per-kind composition
 ├── tools/          feature-owned definitions selected explicitly by runtimes
+├── notifications/  centralized inbox contracts and deep links
+├── admin/          bounded admin configuration and analytics views
+├── ui/             role-aware navigation and responsive shell policy
 ├── skills/         fixed skill scope ordering
 ├── integrations/   credential grant policy
 └── search/         local and cross-space read policy

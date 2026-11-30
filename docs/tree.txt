@@ -4,11 +4,21 @@ familychat-multispace-scaffold/
 ├── docs/
 │   ├── architecture.md
 │   ├── adding-a-space.md
+│   ├── admin-control-plane.md
 │   ├── backend-infra-mapping.md
 │   ├── glossary.md
-│   └── pr-plan.md
+│   ├── modular-features.md
+│   ├── notification-center.md
+│   ├── product-ui.md
+│   ├── pr-plan.md
+│   └── ui-map.txt
 ├── src/
+│   ├── protocol/access.ts
 │   ├── protocol/spaces.ts
+│   ├── admin/admin-control-plane.ts
+│   ├── notifications/notification-center.ts
+│   ├── ui/navigation.ts
+│   ├── ui/shell-layout.ts
 │   ├── catalog/workspace-catalog.ts
 │   ├── spaces/session-identity.ts
 │   ├── worker/index.ts
@@ -26,9 +36,11 @@ familychat-multispace-scaffold/
 │   ├── integrations/grants.ts
 │   └── search/policy.ts
 ├── test/
+│   ├── access-navigation.test.ts
+│   ├── notification-center.test.ts
+│   ├── policies.test.ts
 │   ├── runtime.test.ts
-│   ├── session-identity.test.ts
-│   └── policies.test.ts
+│   └── session-identity.test.ts
 ├── scripts/check-architecture.mjs
 ├── package.json
 └── tsconfig.json

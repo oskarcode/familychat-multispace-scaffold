@@ -1,0 +1,27 @@
+DESKTOP
+Authenticated AppShell
+├── Brand / Search / Collapse                         pinned
+├── Primary navigation                               pinned
+│   ├── Spaces
+│   ├── Notifications [unread badge]
+│   └── Gadgets
+├── Favorites / Recent spaces                        scrolling
+└── Utility strip                                    pinned
+    ├── Connections
+    ├── Theme
+    └── User menu
+        ├── Profile
+        └── Admin [admins only]
+
+Workspace route
+├── Conversation list
+├── Chat/detail pane
+└── Gadget detail/fullscreen mode
+
+MOBILE
+Top bar + hamburger
+├── Overlay navigation drawer
+├── Single-pane conversation list or chat
+├── Central notification route
+├── Full-screen gadget route
+└── Admin sections as cards/edit drawers [admins only]

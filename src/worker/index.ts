@@ -1,8 +1,8 @@
 import type { WorkspaceCatalog } from "../catalog/workspace-catalog.js";
+import type { RequestPrincipal } from "../protocol/access.js";
 import type { Session } from "./session.js";
 
-export interface AuthenticatedRequest {
-  readonly userId: string;
+export interface AuthenticatedRequest extends RequestPrincipal {
   readonly workspaceId: string;
 }
 

@@ -38,13 +38,17 @@ Pi Durable Harness inside Session DO
 Tool executors and integration services
   │ enforce grants, kind allowlists, OAuth/credential boundaries
   │ call external APIs only after authorization
+
+Cross-space product services
+  ├── NotificationHub: user inbox + unread state + exact source links
+  └── Admin control plane: admin-only config projections and mutations
 ```
 
 ## Infra responsibility table
 
 | Layer | Production infra | What it computes | What it stores | Scaffold files |
 |---|---|---|---|---|
-| Client | Browser/React app, not included | Displays spaces, conversations, tools, settings | Local UI cache only, if any | Not implemented |
+| Client shell | Browser/React app, not included | Cloudflare OS-inspired role-aware navigation, responsive chat/gadget views | Local UI state only | `src/ui/*`, `docs/product-ui.md` |
 | Auth boundary | Cloudflare Access or app auth | User identity and session trust | Auth provider/session data | Not implemented; represented by `AuthenticatedRequest` |
 | Edge router | Cloudflare Worker | Request routing, input validation, catalog lookup, membership gate, DO addressing | Ideally none beyond request context | `src/worker/index.ts` |
 | Workspace catalog | Durable Object or database-backed service | Workspace lookup, creation policy, kind decoding, lifecycle | Workspace records, members, lifecycle metadata | `src/catalog/workspace-catalog.ts`, `src/protocol/spaces.ts` |
@@ -54,6 +58,8 @@ Tool executors and integration services
 | Skills | Fixed Skill Hub storage or file-backed service | Skill resolution by scope order | Space, kind, and shared skill documents | `src/skills/scopes.ts` |
 | Integrations | Integrations Durable Object/service + external APIs | Credential lookup, grant checks, API calls | OAuth tokens/secrets in integration owner; grants in chosen workspace owner | `src/integrations/grants.ts` |
 | Search | Session-local indexes plus explicit bridge | Local retrieval and bounded cross-space reads | Workspace-local indexes/documents; maybe vector/text indexes | `src/search/policy.ts` |
+| Notification center | Global NotificationHub DO/service | Idempotent user inbox, grouping, read state, source deep links | Bounded notification projections by recipient | `src/notifications/notification-center.ts` |
+| Admin control plane | Admin-authorized Worker/DO API | Model/tool/skill config and bounded analytics | Optional deployment overrides; no secrets in views | `src/admin/admin-control-plane.ts` |
 | Tests/checks | CI runner | Type safety, policy tests, boundary checks | CI artifacts only | `test/*`, `scripts/check-architecture.mjs` |
 
 ## Compute mapping
@@ -62,7 +68,7 @@ Tool executors and integration services
 
 **Production role:**
 
-The browser renders the application shell, selected workspace, chat stream, settings, and space navigation. It may send a selected `workspaceId`, but it must not be trusted to choose the runtime kind for an existing workspace.
+The browser renders the application shell, central notification route, selected workspace, chat stream, gadget views, and role-appropriate settings. It may send a selected `workspaceId`, but it must not be trusted to choose the runtime kind for an existing workspace.
 
 **What it can compute:**
 
@@ -81,7 +87,7 @@ The browser renders the application shell, selected workspace, chat stream, sett
 
 **Scaffold representation:**
 
-No browser code is included. Shared client-safe contracts are in `src/protocol/spaces.ts`.
+No React code is included. `src/ui/navigation.ts` and `src/ui/shell-layout.ts` capture the role-aware and responsive shell policy; shared client-safe contracts are under `src/protocol/`.
 
 ### 2. Auth compute
 
@@ -104,13 +110,12 @@ Cloudflare Access or an app auth layer verifies the user before backend code ope
 `src/worker/index.ts` defines:
 
 ```ts
-export interface AuthenticatedRequest {
-  readonly userId: string;
+export interface AuthenticatedRequest extends RequestPrincipal {
   readonly workspaceId: string;
 }
 ```
 
-That type represents the request after authentication has already happened.
+That type represents the request after authentication has already happened. `RequestPrincipal.role` is server-derived and controls deployment-level admin access; it is separate from workspace membership.
 
 ### 3. Edge Worker compute
 
@@ -329,6 +334,18 @@ export interface ToolSpec {
 ```
 
 Real typed executors are deliberately omitted. In production these modules become narrow factories returning Pi `ToolRegistration` objects from only the dependencies they use. Runtime omission reduces exposure but does not replace workspace grants or requester authorization.
+
+### 9. Notification center compute
+
+Each Session publishes a bounded notice only after a visible source entry commits. A global NotificationHub deduplicates it by recipient/workspace/conversation/entry, stores read state, and returns user-scoped pages grouped as follow-up, agent, or person. Opening an item routes back to the authoritative Session entry; the hub never becomes a transcript copy.
+
+The scaffold representation is `src/notifications/notification-center.ts` and `docs/notification-center.md`.
+
+### 10. Admin control-plane compute
+
+A server-derived platform role gates bounded snapshots and mutations for model, tool, and skill configuration. Analytics remain read-only aggregates. Admin configuration may disable code-declared capabilities but cannot upload arbitrary executable code, reveal credentials, or bypass workspace authorization.
+
+The scaffold representation is `src/admin/admin-control-plane.ts` and `docs/admin-control-plane.md`.
 
 ## Storage mapping
 
