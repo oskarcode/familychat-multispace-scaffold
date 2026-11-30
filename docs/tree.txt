@@ -4,6 +4,7 @@ familychat-multispace-scaffold/
 ├── docs/
 │   ├── architecture.md
 │   ├── adding-a-space.md
+│   ├── glossary.md
 │   └── pr-plan.md
 ├── src/
 │   ├── protocol/spaces.ts

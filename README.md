@@ -32,14 +32,15 @@ It does **not** create another agent framework. `SpaceRuntime` is only a readabl
 ## Read in this order
 
 1. [`docs/architecture.md`](docs/architecture.md)
-2. [`src/protocol/spaces.ts`](src/protocol/spaces.ts)
-3. [`src/catalog/workspace-catalog.ts`](src/catalog/workspace-catalog.ts)
-4. [`src/spaces/session-identity.ts`](src/spaces/session-identity.ts)
-5. [`src/worker/session.ts`](src/worker/session.ts)
-6. [`src/runtime/create-space-runtime.ts`](src/runtime/create-space-runtime.ts)
-7. Individual runtime files under `src/runtime/`
-8. [`docs/adding-a-space.md`](docs/adding-a-space.md)
-9. [`docs/pr-plan.md`](docs/pr-plan.md)
+2. [`docs/glossary.md`](docs/glossary.md)
+3. [`src/protocol/spaces.ts`](src/protocol/spaces.ts)
+4. [`src/catalog/workspace-catalog.ts`](src/catalog/workspace-catalog.ts)
+5. [`src/spaces/session-identity.ts`](src/spaces/session-identity.ts)
+6. [`src/worker/session.ts`](src/worker/session.ts)
+7. [`src/runtime/create-space-runtime.ts`](src/runtime/create-space-runtime.ts)
+8. Individual runtime files under `src/runtime/`
+9. [`docs/adding-a-space.md`](docs/adding-a-space.md)
+10. [`docs/pr-plan.md`](docs/pr-plan.md)
 
 ## Source map
 
